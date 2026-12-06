@@ -1,0 +1,100 @@
+{
+  "csv": "charging_sessions.csv",
+  "out": "generated_5am",
+  "seed": 20261026,
+  "locations": [
+    "apartment",
+    "public_area",
+    "company"
+  ],
+  "weekdays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "difficulties": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "weeks": 24,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "day_start_hour": 5,
+  "bin_minutes": 15,
+  "arrival_std": 0.05,
+  "arrival_temperature": 1.0,
+  "profile_smooth_bins": 3,
+  "profile_prior_mass": 0.01,
+  "min_weekday_days": 3,
+  "charger_count": 10,
+  "fast_ratio": 0.35,
+  "location_fast_ratio": [
+    "apartment=0.1",
+    "company=0.1",
+    "public_area=0.3"
+  ],
+  "stations": null,
+  "map_size_mi": 6.0,
+  "destination_std_mi": 0.8,
+  "slow_powers_kw": [
+    10
+  ],
+  "fast_powers_kw": [
+    20
+  ],
+  "slow_base_price": 0.25,
+  "fast_base_price": 0.5,
+  "price_std": 0.0,
+  "min_price": 0.1,
+  "max_price": 0.7,
+  "reference_kw": null,
+  "efficiency": 0.92,
+  "requests_per_day": null,
+  "time_request_prob": 0.5,
+  "energy_source": "historical",
+  "energy_scale": 1.0,
+  "duration_source": "historical",
+  "min_duration_h": 0.25,
+  "max_duration_h": 12.0,
+  "energy_min_kwh": 1.0,
+  "energy_max_kwh": 100.0,
+  "vehicle_powers_kw": [
+    22,
+    50,
+    75,
+    100,
+    150
+  ],
+  "fast_constraint_multiplier": 0.6,
+  "fast_demand_base_ratio": 0.3,
+  "slow_preference_multiplier": 0.6,
+  "cheap_wording_prob": 0.5,
+  "ensure_feasible": true,
+  "tightness_std": 0.1,
+  "weight_min": 0.8,
+  "weight_max": 1.2,
+  "distance_hard_strict": 1.0,
+  "distance_hard_loose": 3.0,
+  "distance_soft_strict": 1.5,
+  "distance_soft_loose": 2.6,
+  "easy_hard_prob": 0.1,
+  "easy_load": 0.4,
+  "easy_soft_prob": 0.35,
+  "easy_tightness": 0.15,
+  "medium_hard_prob": 0.25,
+  "medium_load": 0.65,
+  "medium_soft_prob": 0.4,
+  "medium_tightness": 0.5,
+  "hard_hard_prob": 0.4,
+  "hard_load": 0.9,
+  "hard_soft_prob": 0.35,
+  "hard_tightness": 0.85
+}

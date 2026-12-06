@@ -1,0 +1,3 @@
+numpy>=1.24,<3
+scipy>=1.9,<2
+openai>=1.40      # only for llm_rewrite.py

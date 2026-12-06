@@ -1,0 +1,51 @@
+# Experiment settings for run_all.py. Change values here instead of passing flags.
+#   python run_all.py                  # the default stages below, in all cells
+#   python run_all.py --dry-run        # list the jobs and the exact commands
+# Finished jobs (results/<method>/<scope>/summary.csv) are skipped. To redo a job with new settings, delete its
+# results/<method>/<scope>/ and runs/<method>/<scope>/.
+
+model = "Qwen/Qwen2.5-1.5B-Instruct"
+scope = "group"                        # "group": one model per location x difficulty; "mixed": one pooled model
+stages = ["fewshot", "sft", "ppo", "symbolic", "curve"]   # also available: ppo_curve, ppo_cont
+cells = ["apartment/easy", "apartment/medium", "apartment/hard",
+         "company/easy", "company/medium", "company/hard",
+         "public_area/easy", "public_area/medium", "public_area/hard"]
+extra_args = ""                        # appended to every model run, e.g. "--quant bf16"
+
+[fewshot]
+k = [0, 4]                             # 0 = zero-shot
+select = ["random", "similar"]         # how the k examples are chosen
+
+[sft]
+head_epochs = 5
+lora_epochs = 3
+eval_per_group = 17                    # development days for checkpoint selection (17 = all of a cell)
+lora_eval_every = 200                  # optimizer steps between development evaluations
+
+# PPO: the remaining settings are the defaults of train_ppo.py (minibatch 32, gamma 0.995, target KL 0.02,
+# entropy bonus 0.01 -> 0.001, LoRA lr 5e-5, evaluation of the starting policy, early stopping).
+[ppo.head]                             # head-only, from scratch (frozen backbone, cached features: cheap)
+iterations = 500
+episodes_per_iter = 16
+
+[ppo.lora]                             # LoRA, from scratch (8 days per iteration)
+iterations = 150
+
+[ppo.from_sft]                         # LoRA, starting from the SFT LoRA model of the same cell
+iterations = 60
+critic_warmup = 5                      # first iterations train only the (random) value head
+ent_coef = 0.0                         # no entropy bonus when fine-tuning an already good policy
+lr = 1e-5
+
+[curve]                                # SFT on n training days (and PPO on the same days in ppo_curve)
+episodes = [1, 5, 20, 100]
+
+[ppo_curve]                            # PPO LoRA from scratch on the curve's days; every iteration still plays
+seeds = [0, 1, 2]                      # 8 days (drawn with replacement), so only the number of distinct days changes
+data_seed = 0                          # the same days as the SFT curve, for every seed
+
+[ppo_cont]                             # continue a finished PPO run from its last checkpoint
+from = "ppo_lora_ep100"
+max_train_episodes = 100               # the same 100 days
+iterations = 140                       # 150 + 140 = 290 in total
+ent_coef = 0.001                       # where the first run's annealing ended (kept constant)

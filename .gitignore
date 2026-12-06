@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# generated data (rebuild with the commands in README.md)
+dataset/generated_5am/
+dataset/llm_runs/
+llm_text_dataset/
+
+# training outputs
+training/runs/
+training/results/
+training/logs/
+training/cache/

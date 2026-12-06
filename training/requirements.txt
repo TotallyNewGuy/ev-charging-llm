@@ -1,0 +1,8 @@
+# CUDA build of torch first, e.g.:  pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.4
+transformers>=4.56
+peft>=0.13
+accelerate
+bitsandbytes
+numpy
+scipy
